@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="ms" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Personal Portfolio  | Web Develop</title>
+    <!-- Muat naik Tailwind CSS untuk penggayaan moden dan responsif -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Muat naik Google Fonts (Plus Jakarta Sans & Quicksand untuk sentuhan moden & comel) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Muat naik Lucide Icons untuk ikon yang kemas -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Konfigurasi Warna Pastel Biru & Kuning dalam Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Quicksand"', 'sans-serif'],
+                    },
+                    colors: {
+                        pastel: {
+                            blueLight: '#F0F7FF',
+                            blue: '#BDE0FE',
+                            blueMedium: '#8ECAE6',
+                            blueDark: '#219EBC',
+                            yellowLight: '#FFFDF0',
+                            yellow: '#FFF3B0',
+                            yellowMedium: '#FFE169',
+                            yellowDark: '#E09F3E',
+                            ink: '#1E293B',
+                            muted: '#64748B'
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 30px -5px rgba(142, 202, 230, 0.25)',
+                        'card': '0 8px 24px -4px rgba(30, 41, 59, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-pastel-blueLight text-pastel-ink antialiased selection:bg-pastel-yellow selection:text-pastel-ink overflow-x-hidden">
+
+    <!-- ==========================================
+         NAVIGASI UTAMA (HEADER)
+    =========================================== -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-pastel-blue/40 transition-all duration-300" id="navbar">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo / Nama Jenama -->
+                <a href="#home" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-pastel-blue to-pastel-yellow flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+                        <i data-lucide="sparkles" class="w-5 h-5 text-pastel-ink"></i>
+                    </div>
+                    <span class="font-display font-bold text-xl tracking-tight text-pastel-ink">
+                        Aina<span class="text-pastel-blueDark">.dev</span>
+                    </span>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#home" class="nav-link text-sm font-semibold text-pastel-ink hover:text-pastel-blueDark transition-colors">Home</a>
+                    <a href="#about" class="nav-link text-sm font-semibold text-pastel-muted hover:text-pastel-blueDark transition-colors">About</a>
+                    <a href="#features" class="nav-link text-sm font-semibold text-pastel-muted hover:text-pastel-blueDark transition-colors">Features</a>
+                    <a href="#contact" class="nav-link text-sm font-semibold text-pastel-muted hover:text-pastel-blueDark transition-colors">Contact</a>
+                </nav>
+
+                <!-- Butang Tindakan Desktop -->
+                <div class="hidden md:flex items-center">
+                    <a href="#contact" class="px-5 py-2.5 rounded-full bg-pastel-yellow hover:bg-pastel-yellowMedium text-pastel-ink font-semibold text-sm shadow-sm transition-all duration-200 hover:-translate-y-0.5 flex items-center gap-2">
+                        <span>Hubungi Saya</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- Butang Menu Mudah Alih (Mobile Hamburger) -->
+                <button id="mobile-menu-btn" aria-label="Buka Menu" class="md:hidden p-2.5 rounded-xl bg-pastel-blueLight text-pastel-ink hover:bg-pastel-blue/50 transition-colors">
+                    <i data-lucide="menu" class="w-6 h-6" id="menu-icon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Dropdown Menu Mudah Alih -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-pastel-blue/40 px-4 pt-2 pb-6 space-y-2 shadow-lg">
+            <a href="#home" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-pastel-ink bg-pastel-blueLight/60">Home</a>
+            <a href="#about" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-pastel-muted hover:bg-pastel-blueLight/40">About</a>
+            <a href="#features" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-pastel-muted hover:bg-pastel-blueLight/40">Features</a>
+            <a href="#contact" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-pastel-muted hover:bg-pastel-blueLight/40">Contact</a>
+            <div class="pt-2">
+                <a href="#contact" class="mobile-link w-full flex justify-center items-center gap-2 px-5 py-3 rounded-xl bg-pastel-yellow font-bold text-pastel-ink">
+                    <span>Mula Projek Bersama</span>
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==========================================
+             1. BAHAGIAN HOME (HERO SECTION)
+        =========================================== -->
+        <section id="home" class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden">
+            <!-- Elemen Hiasan Latar Belakang Pastel -->
+            <div class="absolute top-20 left-10 w-72 h-72 bg-pastel-blue/40 rounded-full blur-3xl -z-10"></div>
+            <div class="absolute bottom-10 right-10 w-80 h-80 bg-pastel-yellow/60 rounded-full blur-3xl -z-10"></div>
+
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    
+                    <!-- Teks Pengenalan -->
+                    <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-pastel-blue shadow-sm">
+                            <span class="w-2.5 h-2.5 rounded-full bg-pastel-yellowDark animate-pulse"></span>
+                            <span class="text-xs font-bold tracking-wide uppercase text-pastel-blueDark">Sedia Untuk Projek Freelance</span>
+                        </div>
+
+                        <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl text-pastel-ink leading-tight">
+                            Hai, Saya <span class="relative inline-block px-2">
+                                <span class="relative z-10">Aina Sofea</span>
+                                <span class="absolute bottom-1 left-0 w-full h-4 bg-pastel-yellow -z-0 rounded-md"></span>
+                            </span>.
+                            <br>Pereka UI/UX & Pembangun Web.
+                        </h1>
+
+                        <p class="text-base sm:text-lg text-pastel-muted max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                            Saya membina laman web yang bukan sahaja cantik dan mesra pengguna, tetapi juga pantas serta responsif untuk membantu jenama anda menyerlah di dunia digital.
+                        </p>
+
+                        <!-- Butang Tindakan Utama -->
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                            <a href="#features" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-pastel-blueDark hover:bg-sky-600 text-white font-semibold text-sm shadow-soft transition-all duration-200 hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                                <span>Lihat Hasil Kerja</span>
+                                <i data-lucide="folder-heart" class="w-4 h-4"></i>
+                            </a>
+                            <a href="#about" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-white hover:bg-pastel-yellowLight text-pastel-ink border border-pastel-blue font-semibold text-sm transition-all duration-200 flex items-center justify-center gap-2">
+                                <span>Kenali Saya</span>
+                                <i data-lucide="user" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+
+                        <!-- Statistik Ringkas -->
+                        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-pastel-blue/50 max-w-md mx-auto lg:mx-0">
+                            <div>
+                                <p class="font-display font-bold text-2xl sm:text-3xl text-pastel-ink">3+</p>
+                                <p class="text-xs text-pastel-muted font-medium">Tahun Pengalaman</p>
+                            </div>
+                            <div>
+                                <p class="font-display font-bold text-2xl sm:text-3xl text-pastel-ink">25+</p>
+                                <p class="text-xs text-pastel-muted font-medium">Projek Selesai</p>
+                            </div>
+                            <div>
+                                <p class="font-display font-bold text-2xl sm:text-3xl text-pastel-ink">100%</p>
+                                <p class="text-xs text-pastel-muted font-medium">Kepuasan Klien</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ilustrasi / Kad Profil -->
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="relative w-full max-w-sm">
+                            <!-- Kad Latar Belakang Kuning -->
+                            <div class="absolute inset-0 bg-pastel-yellow rounded-[2.5rem] rotate-6 transform transition-transform duration-300"></div>
+                            <!-- Kad Latar Belakang Biru -->
+                            <div class="absolute inset-0 bg-pastel-blue rounded-[2.5rem] -rotate-3 transform transition-transform duration-300"></div>
+                            
+                            <!-- Kad Utama -->
+                            <div class="relative bg-white p-6 rounded-[2.5rem] shadow-card border border-white">
+                                <div class="aspect-square rounded-[2rem] overflow-hidden bg-pastel-blueLight mb-5 relative">
+                                    <img 
+                                        src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80" 
+                                        alt="Gambar Profil Aina Sofea" 
+                                        onerror="this.src='https://placehold.co/600x600/BDE0FE/1E293B?text=Foto+Profil'"
+                                        class="w-full h-full object-cover"
+                                    >
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <h2 class="font-display font-bold text-lg text-pastel-ink">Aina Sofea</h2>
+                                        <p class="text-xs text-pastel-muted">Kuala Lumpur, Malaysia</p>
+                                    </div>
+                                    <div class="flex gap-2">
+                                        <span class="p-2.5 rounded-2xl bg-pastel-yellowLight text-pastel-yellowDark">
+                                            <i data-lucide="palette" class="w-5 h-5"></i>
+                                        </span>
+                                        <span class="p-2.5 rounded-2xl bg-pastel-blueLight text-pastel-blueDark">
+                                            <i data-lucide="code-2" class="w-5 h-5"></i>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             2. BAHAGIAN ABOUT (TENTANG SAYA)
+        =========================================== -->
+        <section id="about" class="py-20 bg-white rounded-t-[3rem] shadow-sm">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <!-- Tajuk Seksyen -->
+                <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
+                    <span class="inline-block px-4 py-1.5 rounded-full bg-pastel-yellow text-pastel-ink font-bold text-xs uppercase tracking-wider">
+                        Tentang Saya
+                    </span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-pastel-ink">
+                        Menggabungkan Kreativiti & Teknologi
+                    </h2>
+                    <p class="text-pastel-muted text-sm sm:text-base">
+                        Fokus utama saya adalah mencipta pengalaman digital yang menyenangkan, bersih, dan mudah digunakan oleh semua lapisan pengguna.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <!-- Kotak Info Kiri -->
+                    <div class="lg:col-span-6 space-y-6">
+                        <div class="p-8 rounded-3xl bg-pastel-blueLight/70 border border-pastel-blue/50 space-y-4">
+                            <div class="w-12 h-12 rounded-2xl bg-pastel-yellow flex items-center justify-center text-pastel-ink shadow-sm">
+                                <i data-lucide="heart-handshake" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-pastel-ink">Pendekatan Kerja Saya</h3>
+                            <p class="text-pastel-muted text-sm leading-relaxed">
+                                Saya percaya reka bentuk yang baik bermula dengan memahami keperluan pengguna. Setiap baris kod dan pilihan warna pastel dirancang dengan teliti untuk memastikan laman web anda kelihatan profesional dan mesra pengunjung.
+                            </p>
+                            <ul class="space-y-2.5 pt-2">
+                                <li class="flex items-center gap-3 text-sm font-medium text-pastel-ink">
+                                    <span class="w-6 h-6 rounded-full bg-pastel-blue flex items-center justify-center text-pastel-ink">
+                                        <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                                    </span>
+                                    Reka bentuk responsif untuk telefon pintar & komputer
+                                </li>
+                                <li class="flex items-center gap-3 text-sm font-medium text-pastel-ink">
+                                    <span class="w-6 h-6 rounded-full bg-pastel-blue flex items-center justify-center text-pastel-ink">
+                                        <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                                    </span>
+                                    Kod HTML, CSS & JavaScript yang bersih serta teratur
+                                </li>
+                                <li class="flex items-center gap-3 text-sm font-medium text-pastel-ink">
+                                    <span class="w-6 h-6 rounded-full bg-pastel-blue flex items-center justify-center text-pastel-ink">
+                                        <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                                    </span>
+                                    Optimum untuk kelajuan muat turun & SEO asas
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Kemahiran & Alat (Skills) Kanan -->
+                    <div class="lg:col-span-6 space-y-6">
+                        <h3 class="font-display font-bold text-xl text-pastel-ink">Kemahiran & Teknologi</h3>
+                        
+                        <!-- Senarai Progress Bar Kemahiran -->
+                        <div class="space-y-5">
+                            <div>
+                                <div class="flex justify-between text-sm font-semibold mb-1.5">
+                                    <span>HTML5 & CSS3 / Tailwind CSS</span>
+                                    <span class="text-pastel-blueDark">95%</span>
+                                </div>
+                                <div class="w-full h-3 bg-pastel-blueLight rounded-full overflow-hidden">
+                                    <div class="h-full bg-pastel-blueDark rounded-full" style="width: 95%"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-sm font-semibold mb-1.5">
+                                    <span>JavaScript (ES6+) & Interaktiviti</span>
+                                    <span class="text-pastel-yellowDark">88%</span>
+                                </div>
+                                <div class="w-full h-3 bg-pastel-yellowLight rounded-full overflow-hidden">
+                                    <div class="h-full bg-pastel-yellowMedium rounded-full" style="width: 88%"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-sm font-semibold mb-1.5">
+                                    <span>Reka Bentuk UI/UX (Figma)</span>
+                                    <span class="text-pastel-blueDark">92%</span>
+                                </div>
+                                <div class="w-full h-3 bg-pastel-blueLight rounded-full overflow-hidden">
+                                    <div class="h-full bg-pastel-blueDark rounded-full" style="width: 92%"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-sm font-semibold mb-1.5">
+                                    <span>Git & GitHub Pages Deployment</span>
+                                    <span class="text-pastel-yellowDark">90%</span>
+                                </div>
+                                <div class="w-full h-3 bg-pastel-yellowLight rounded-full overflow-hidden">
+                                    <div class="h-full bg-pastel-yellowMedium rounded-full" style="width: 90%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Lencana Perisian -->
+                        <div class="pt-4">
+                            <p class="text-xs font-bold uppercase tracking-wider text-pastel-muted mb-3">Alat Kegemaran:</p>
+                            <div class="flex flex-wrap gap-2.5">
+                                <span class="px-4 py-2 rounded-2xl bg-pastel-blueLight text-pastel-ink text-xs font-semibold border border-pastel-blue">VS Code</span>
+                                <span class="px-4 py-2 rounded-2xl bg-pastel-yellowLight text-pastel-ink text-xs font-semibold border border-pastel-yellow">Figma</span>
+                                <span class="px-4 py-2 rounded-2xl bg-pastel-blueLight text-pastel-ink text-xs font-semibold border border-pastel-blue">GitHub</span>
+                                <span class="px-4 py-2 rounded-2xl bg-pastel-yellowLight text-pastel-ink text-xs font-semibold border border-pastel-yellow">Tailwind CSS</span>
+                                <span class="px-4 py-2 rounded-2xl bg-pastel-blueLight text-pastel-ink text-xs font-semibold border border-pastel-blue">Canva</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             3. BAHAGIAN FEATURES (PROJEK & PERKHIDMATAN)
+        =========================================== -->
+        <section id="features" class="py-20 bg-pastel-yellowLight/60 border-t border-pastel-yellow">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <!-- Tajuk Seksyen -->
+                <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+                    <span class="inline-block px-4 py-1.5 rounded-full bg-pastel-blue text-pastel-ink font-bold text-xs uppercase tracking-wider">
+                        Features & Portfolio
+                    </span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-pastel-ink">
+                        Perkhidmatan & Projek Pilihan
+                    </h2>
+                    <p class="text-pastel-muted text-sm sm:text-base">
+                        Terokai kepakaran yang saya tawarkan serta koleksi projek terkini yang telah dibangunkan.
+                    </p>
+                </div>
+
+                <!-- 3 Kad Perkhidmatan Utama -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+                    <!-- Servis 1 -->
+                    <div class="bg-white p-7 rounded-3xl shadow-card border border-pastel-blue/40 hover:-translate-y-1 transition-transform duration-300">
+                        <div class="w-12 h-12 rounded-2xl bg-pastel-blue flex items-center justify-center text-pastel-ink mb-5">
+                            <i data-lucide="layout" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-pastel-ink mb-2">Reka Bentuk Web</h3>
+                        <p class="text-sm text-pastel-muted leading-relaxed">
+                            Mencipta susun atur laman web yang moden, kemas, dan menepati identiti warna jenama anda.
+                        </p>
+                    </div>
+
+                    <!-- Servis 2 -->
+                    <div class="bg-white p-7 rounded-3xl shadow-card border border-pastel-yellow hover:-translate-y-1 transition-transform duration-300">
+                        <div class="w-12 h-12 rounded-2xl bg-pastel-yellow flex items-center justify-center text-pastel-ink mb-5">
+                            <i data-lucide="code" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-pastel-ink mb-2">Pembangunan Frontend</h3>
+                        <p class="text-sm text-pastel-muted leading-relaxed">
+                            Menukar reka bentuk kepada kod web interaktif menggunakan HTML, CSS, dan JavaScript yang pantas.
+                        </p>
+                    </div>
+
+                    <!-- Servis 3 -->
+                    <div class="bg-white p-7 rounded-3xl shadow-card border border-pastel-blue/40 hover:-translate-y-1 transition-transform duration-300">
+                        <div class="w-12 h-12 rounded-2xl bg-pastel-blue flex items-center justify-center text-pastel-ink mb-5">
+                            <i data-lucide="smartphone" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-pastel-ink mb-2">Mesra Peranti Mudah Alih</h3>
+                        <p class="text-sm text-pastel-muted leading-relaxed">
+                            Memastikan setiap halaman dipaparkan dengan sempurna pada skrin telefon, tablet, dan desktop.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Penapis Kategori Projek (Filter Buttons) -->
+                <div class="flex flex-wrap justify-center gap-2.5 mb-10" id="filter-buttons">
+                    <button data-filter="all" class="filter-btn active px-5 py-2 rounded-full text-xs font-bold bg-pastel-ink text-white transition-all">
+                        Semua Projek
+                    </button>
+                    <button data-filter="web" class="filter-btn px-5 py-2 rounded-full text-xs font-bold bg-white text-pastel-ink border border-pastel-blue hover:bg-pastel-blue/30 transition-all">
+                        Laman Web
+                    </button>
+                    <button data-filter="uiux" class="filter-btn px-5 py-2 rounded-full text-xs font-bold bg-white text-pastel-ink border border-pastel-blue hover:bg-pastel-blue/30 transition-all">
+                        Reka Bentuk UI/UX
+                    </button>
+                </div>
+
+                <!-- Grid Kad Projek -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="projects-grid">
+                    
+                    <!-- Projek 1 -->
+                    <article class="project-card bg-white rounded-3xl overflow-hidden shadow-card border border-pastel-blue/30 flex flex-col justify-between group" data-category="web">
+                        <div>
+                            <div class="h-48 bg-pastel-blueLight overflow-hidden relative">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1555421689-491a97ff2040?auto=format&fit=crop&w=800&q=80" 
+                                    alt="Sistem Tempahan Kafe Pastel"
+                                    onerror="this.src='https://placehold.co/600x400/BDE0FE/1E293B?text=Kafe+Pastel'"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                >
+                                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/90 backdrop-blur-sm text-xs font-bold text-pastel-blueDark">
+                                    Laman Web
+                                </span>
+                            </div>
+                            <div class="p-6">
+                                <h4 class="font-display font-bold text-lg text-pastel-ink mb-2">Kafe Matcha & Roti</h4>
+                                <p class="text-xs text-pastel-muted leading-relaxed mb-4">
+                                    Laman web katalog menu dan tempahan meja dalam talian dengan tema pastel yang menenangkan.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-6 pb-6 pt-0 flex items-center justify-between">
+                            <div class="flex gap-1.5">
+                                <span class="px-2.5 py-1 rounded-lg bg-pastel-blueLight text-[11px] font-semibold">HTML</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-pastel-yellowLight text-[11px] font-semibold">Tailwind</span>
+                            </div>
+                            <button onclick="openProjectModal('Kafe Matcha & Roti', 'Laman web katalog menu interaktif yang dibina khas untuk kafe tempatan. Dilengkapi dengan paparan menu responsif, waktu operasi, dan integrasi pautan tempahan WhatsApp.', 'HTML5, Tailwind CSS, JavaScript')" class="text-xs font-bold text-pastel-blueDark hover:underline flex items-center gap-1">
+                                <span>Butiran</span>
+                                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Projek 2 -->
+                    <article class="project-card bg-white rounded-3xl overflow-hidden shadow-card border border-pastel-blue/30 flex flex-col justify-between group" data-category="uiux">
+                        <div>
+                            <div class="h-48 bg-pastel-yellowLight overflow-hidden relative">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=800&q=80" 
+                                    alt="Aplikasi Perancang Kewangan"
+                                    onerror="this.src='https://placehold.co/600x400/FFF3B0/1E293B?text=Aplikasi+Bajet'"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                >
+                                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/90 backdrop-blur-sm text-xs font-bold text-pastel-yellowDark">
+                                    UI/UX Design
+                                </span>
+                            </div>
+                            <div class="p-6">
+                                <h4 class="font-display font-bold text-lg text-pastel-ink mb-2">Aplikasi TabungKu</h4>
+                                <p class="text-xs text-pastel-muted leading-relaxed mb-4">
+                                    Reka bentuk antaramuka aplikasi mudah alih untuk membantu pelajar menguruskan simpanan harian.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-6 pb-6 pt-0 flex items-center justify-between">
+                            <div class="flex gap-1.5">
+                                <span class="px-2.5 py-1 rounded-lg bg-pastel-yellowLight text-[11px] font-semibold">Figma</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-pastel-blueLight text-[11px] font-semibold">Prototaip</span>
+                            </div>
+                            <button onclick="openProjectModal('Aplikasi TabungKu', 'Kajian kes UI/UX penuh merangkumi wireframe, sistem warna mesra mata, dan prototaip interaktif bagi aplikasi pengurusan bajet peribadi.', 'Figma, Design System')" class="text-xs font-bold text-pastel-blueDark hover:underline flex items-center gap-1">
+                                <span>Butiran</span>
+                                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Projek 3 -->
+                    <article class="project-card bg-white rounded-3xl overflow-hidden shadow-card border border-pastel-blue/30 flex flex-col justify-between group" data-category="web">
+                        <div>
+                            <div class="h-48 bg-pastel-blueLight overflow-hidden relative">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=800&q=80" 
+                                    alt="Blog & Jurnal Kreatif"
+                                    onerror="this.src='https://placehold.co/600x400/BDE0FE/1E293B?text=Jurnal+Kreatif'"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                >
+                                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/90 backdrop-blur-sm text-xs font-bold text-pastel-blueDark">
+                                    Laman Web
+                                </span>
+                            </div>
+                            <div class="p-6">
+                                <h4 class="font-display font-bold text-lg text-pastel-ink mb-2">Studio Alat Tulis</h4>
+                                <p class="text-xs text-pastel-muted leading-relaxed mb-4">
+                                    Halaman pendaratan (landing page) e-dagang untuk produk perancang harian dan pelekat comel.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-6 pb-6 pt-0 flex items-center justify-between">
+                            <div class="flex gap-1.5">
+                                <span class="px-2.5 py-1 rounded-lg bg-pastel-blueLight text-[11px] font-semibold">HTML/CSS</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-pastel-yellowLight text-[11px] font-semibold">JS</span>
+                            </div>
+                            <button onclick="openProjectModal('Studio Alat Tulis', 'Halaman pendaratan e-dagang berprestasi tinggi dengan animasi lembut, galeri produk interaktif, dan reka bentuk responsif sepenuhnya.', 'HTML, CSS, Vanilla JavaScript')" class="text-xs font-bold text-pastel-blueDark hover:underline flex items-center gap-1">
+                                <span>Butiran</span>
+                                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             4. BAHAGIAN CONTACT (HUBUNGI SAYA)
+        =========================================== -->
+        <section id="contact" class="py-20 bg-white">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="bg-gradient-to-br from-pastel-blueLight via-white to-pastel-yellowLight rounded-[2.5rem] p-8 sm:p-12 border border-pastel-blue/60 shadow-soft">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                        
+                        <!-- Maklumat Perhubungan -->
+                        <div class="lg:col-span-5 space-y-6">
+                            <span class="inline-block px-4 py-1.5 rounded-full bg-pastel-yellow text-pastel-ink font-bold text-xs uppercase tracking-wider">
+                                Hubungi Saya
+                            </span>
+                            <h2 class="font-display font-bold text-3xl text-pastel-ink">
+                                Mari Bincang Projek Anda!
+                            </h2>
+                            <p class="text-sm text-pastel-muted leading-relaxed">
+                                Ada pertanyaan, cadangan kerjasama, atau ingin membina laman web baharu? Hantarkan mesej dan saya akan membalas secepat mungkin.
+                            </p>
+
+                            <div class="space-y-4 pt-2">
+                                <div class="flex items-center gap-3.5">
+                                    <div class="w-10 h-10 rounded-2xl bg-pastel-blue flex items-center justify-center text-pastel-ink shrink-0">
+                                        <i data-lucide="mail" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-pastel-muted">E-mel</p>
+                                        <p class="text-sm font-semibold text-pastel-ink">hello@ainasofea.dev</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center gap-3.5">
+                                    <div class="w-10 h-10 rounded-2xl bg-pastel-yellow flex items-center justify-center text-pastel-ink shrink-0">
+                                        <i data-lucide="map-pin" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-pastel-muted">Lokasi</p>
+                                        <p class="text-sm font-semibold text-pastel-ink">Kuala Lumpur, Malaysia</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Pautan Media Sosial -->
+                            <div class="pt-4 flex gap-3">
+                                <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="w-10 h-10 rounded-2xl bg-white border border-pastel-blue flex items-center justify-center text-pastel-ink hover:bg-pastel-blue transition-colors">
+                                    <i data-lucide="github" class="w-5 h-5"></i>
+                                </a>
+                                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-10 h-10 rounded-2xl bg-white border border-pastel-blue flex items-center justify-center text-pastel-ink hover:bg-pastel-blue transition-colors">
+                                    <i data-lucide="linkedin" class="w-5 h-5"></i>
+                                </a>
+                                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-10 h-10 rounded-2xl bg-white border border-pastel-blue flex items-center justify-center text-pastel-ink hover:bg-pastel-yellow transition-colors">
+                                    <i data-lucide="instagram" class="w-5 h-5"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Borang Hubungi (Contact Form) -->
+                        <div class="lg:col-span-7 bg-white p-6 sm:p-8 rounded-3xl shadow-card border border-pastel-blue/40">
+                            <form id="contact-form" class="space-y-4" novalidate>
+                                <div>
+                                    <label for="name" class="block text-xs font-bold text-pastel-ink mb-1.5">Nama Penuh *</label>
+                                    <input type="text" id="name" name="name" required placeholder="Contoh: Ahmad Daniel" 
+                                        class="w-full px-4 py-3 rounded-2xl bg-pastel-blueLight/50 border border-pastel-blue focus:outline-none focus:ring-2 focus:ring-pastel-blueDark text-sm transition-all">
+                                </div>
+
+                                <div>
+                                    <label for="email" class="block text-xs font-bold text-pastel-ink mb-1.5">Alamat E-mel *</label>
+                                    <input type="email" id="email" name="email" required placeholder="contoh@email.com" 
+                                        class="w-full px-4 py-3 rounded-2xl bg-pastel-blueLight/50 border border-pastel-blue focus:outline-none focus:ring-2 focus:ring-pastel-blueDark text-sm transition-all">
+                                </div>
+
+                                <div>
+                                    <label for="subject" class="block text-xs font-bold text-pastel-ink mb-1.5">Subjek</label>
+                                    <select id="subject" name="subject" 
+                                        class="w-full px-4 py-3 rounded-2xl bg-pastel-blueLight/50 border border-pastel-blue focus:outline-none focus:ring-2 focus:ring-pastel-blueDark text-sm transition-all">
+                                        <option value="Pertanyaan Umum">Pertanyaan Umum</option>
+                                        <option value="Bina Laman Web">Tempahan Laman Web</option>
+                                        <option value="Reka Bentuk UI/UX">Reka Bentuk UI/UX</option>
+                                        <option value="Kerjasama">Kerjasama Projek</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label for="message" class="block text-xs font-bold text-pastel-ink mb-1.5">Mesej Anda *</label>
+                                    <textarea id="message" name="message" rows="4" required placeholder="Ceritakan serba sedikit mengenai idea atau projek anda..." 
+                                        class="w-full px-4 py-3 rounded-2xl bg-pastel-blueLight/50 border border-pastel-blue focus:outline-none focus:ring-2 focus:ring-pastel-blueDark text-sm transition-all resize-none"></textarea>
+                                </div>
+
+                                <!-- Kotak Maklum Balas Borang (Menggantikan alert) -->
+                                <div id="form-feedback" class="hidden p-3.5 rounded-2xl text-xs font-semibold"></div>
+
+                                <button type="submit" class="w-full py-3.5 px-6 rounded-2xl bg-pastel-yellow hover:bg-pastel-yellowMedium text-pastel-ink font-bold text-sm shadow-sm transition-all duration-200 flex items-center justify-center gap-2">
+                                    <span>Hantar Mesej</span>
+                                    <i data-lucide="send" class="w-4 h-4"></i>
+                                </button>
+                            </form>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- ==========================================
+         FOOTER (PENGAKHIRAN HALAMAN)
+    =========================================== -->
+    <footer class="bg-pastel-blueLight border-t border-pastel-blue/50 py-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-2">
+                <span class="font-display font-bold text-lg text-pastel-ink">Aina<span class="text-pastel-blueDark">.dev</span></span>
+                <span class="text-xs text-pastel-muted">© <span id="year"></span> Hak Cipta Terpelihara.</span>
+            </div>
+            <p class="text-xs text-pastel-muted flex items-center gap-1.5">
+                Dibina dengan <i data-lucide="heart" class="w-3.5 h-3.5 text-pastel-yellowDark fill-pastel-yellowDark"></i> menggunakan tema Pastel Biru & Kuning.
+            </p>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+         MODAL BUTIRAN PROJEK (POPUP)
+    =========================================== -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-pastel-blue transform transition-all">
+            <div class="flex justify-between items-start mb-4">
+                <span class="px-3 py-1 rounded-full bg-pastel-yellow text-xs font-bold text-pastel-ink">Butiran Projek</span>
+                <button onclick="closeProjectModal()" aria-label="Tutup Modal" class="p-1.5 rounded-xl bg-pastel-blueLight hover:bg-pastel-blue text-pastel-ink transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <h3 id="modal-title" class="font-display font-bold text-2xl text-pastel-ink mb-2">Tajuk Projek</h3>
+            <p id="modal-desc" class="text-sm text-pastel-muted leading-relaxed mb-4">Penerangan projek akan dipaparkan di sini.</p>
+            <div class="p-3.5 rounded-2xl bg-pastel-blueLight/70 mb-6">
+                <p class="text-xs font-bold text-pastel-ink mb-1">Teknologi Digunakan:</p>
+                <p id="modal-tech" class="text-xs text-pastel-blueDark font-semibold">HTML, CSS, JS</p>
+            </div>
+            <button onclick="closeProjectModal()" class="w-full py-3 rounded-2xl bg-pastel-blueDark text-white font-semibold text-sm hover:bg-sky-600 transition-colors">
+                Tutup Paparan
+            </button>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         JAVASCRIPT UNTUK INTERAKTIVITI
+    =========================================== -->
+    <script>
+        // 1. Mulakan Ikon Lucide
+        lucide.createIcons();
+
+        // 2. Tetapkan Tahun Semasa di Footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // 3. Kawalan Menu Mudah Alih (Mobile Navigation)
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Tutup menu mudah alih apabila pautan diklik
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 4. Penapisan Projek (Project Filtering)
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Kemaskini gaya butang aktif
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-pastel-ink', 'text-white');
+                    b.classList.add('bg-white', 'text-pastel-ink');
+                });
+                btn.classList.remove('bg-white', 'text-pastel-ink');
+                btn.classList.add('bg-pastel-ink', 'text-white');
+
+                const filterValue = btn.getAttribute('data-filter');
+
+                projectCards.forEach(card => {
+                    if (filterValue === 'all' || card.getAttribute('data-category') === filterValue) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // 5. Kawalan Modal Butiran Projek
+        const projectModal = document.getElementById('project-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalDesc = document.getElementById('modal-desc');
+        const modalTech = document.getElementById('modal-tech');
+
+        function openProjectModal(title, desc, tech) {
+            modalTitle.textContent = title;
+            modalDesc.textContent = desc;
+            modalTech.textContent = tech;
+            projectModal.classList.remove('hidden');
+            projectModal.classList.add('flex');
+        }
+
+        function closeProjectModal() {
+            projectModal.classList.add('hidden');
+            projectModal.classList.remove('flex');
+        }
+
+        // Tutup modal jika klik di luar kotak putih
+        projectModal.addEventListener('click', (e) => {
+            if (e.target === projectModal) {
+                closeProjectModal();
+            }
+        });
+
+        // 6. Pengesahan Borang Hubungi (Contact Form Validation)
+        const contactForm = document.getElementById('contact-form');
+        const formFeedback = document.getElementById('form-feedback');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+
+            // Semak jika ruangan kosong
+            if (!name || !email || !message) {
+                showFeedback('Sila lengkapkan semua ruangan bertanda (*) sebelum menghantar.', 'error');
+                return;
+            }
+
+            // Semak format e-mel asas
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                showFeedback('Sila masukkan alamat e-mel yang sah.', 'error');
+                return;
+            }
+
+            // Papar mesej berjaya
+            showFeedback(`Terima kasih, ${name}! Mesej anda telah berjaya direkodkan.`, 'success');
+            contactForm.reset();
+        });
+
+        function showFeedback(text, type) {
+            formFeedback.textContent = text;
+            formFeedback.classList.remove('hidden', 'bg-red-100', 'text-red-700', 'bg-pastel-yellow', 'text-pastel-ink');
+            
+            if (type === 'error') {
+                formFeedback.classList.add('bg-red-100', 'text-red-700');
+            } else {
+                formFeedback.classList.add('bg-pastel-yellow', 'text-pastel-ink');
+            }
+        }
+    </script>
+</body>
+</html>
